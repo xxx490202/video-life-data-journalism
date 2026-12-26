@@ -3,6 +3,7 @@
 15 页分页式交互数据新闻：跟着 3,624 条 B 站新发布视频走完 168 小时，看热度怎样涨起来、又怎样散掉。
 
 - 线上地址（Cloudflare Pages）：https://video-life-data-journalism.pages.dev
+- 二维码海报：[poster/qr-poster.png](poster/qr-poster.png)（2160×2880，白底，H5 首页封面样式）
 - 镜像（GitHub Pages）：https://xxx490202.github.io/video-life-data-journalism/
 - 仓库：https://github.com/xxx490202/video-life-data-journalism
 
@@ -48,7 +49,7 @@ h5/
 ├── build_h5.py         # 把 src 与数据、字体子集、Clawd 合成 index.html
 ├── fonts/              # HanziPenSC 手写体子集（构建生成）
 └── poster/
-    ├── build_poster.py # 生成二维码海报（头版式排版，数据直接读 analysis/out）
+    ├── build_poster.py # 生成二维码海报（沿用 H5 首页 00 封面的白底样式：胶囊、手写标题、插画卡、Clawd）
     ├── poster.html     # 海报 HTML（1080×1440）
     └── qr-poster.png   # 海报成品（2160×2880）
 ```
