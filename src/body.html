@@ -1,0 +1,413 @@
+<header class="topbar" id="topbar">
+  <div class="tb-in">
+    <button class="tb-back" id="tbBack" type="button" aria-label="回到上一节"><svg viewBox="0 0 12 20" width="9" height="15"><path d="M10 2 L2 10 L10 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="tb-no" id="tbNo">00</span>
+    <span class="tb-title" id="tbTitle">封面</span>
+    <button class="tb-snd" id="tbSnd" type="button" aria-label="关闭声音" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 9.5 H7.5 L12 5.5 V18.5 L7.5 14.5 H4 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="w" d="M15.2 9 A 4.2 4.2 0 0 1 15.2 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w" d="M17.6 6.4 A 7.8 7.8 0 0 1 17.6 17.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M15.6 9.4 L20.6 14.4 M20.6 9.4 L15.6 14.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span class="tb-count" id="tbCount">00 / 14</span>
+    <i class="tb-line"><i id="tbBar"></i></i>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- ============ 00 封面 ============ -->
+  <section class="page show on" data-no="00" data-title="封面" data-k="cover">
+    <div class="pgi cover">
+      <div class="ov rv"><i></i>DATA STORY · 一个视频的寿命</div>
+      <h1 class="cover-h1 rv">一条视频<br>能热闹多久</h1>
+      <div class="cover-dek rv">3,624 条新视频<i>·</i>168 小时<i>·</i>1,097 万条弹幕</div>
+      <div class="hero rv" data-draw>
+        <img class="hero-img" src="__ILLU01__" alt="原创线稿：视频的日落">
+        <div class="hero-clawd">
+          <button class="clawd-btn" id="clawdHero" type="button" data-poses="reading,groove,juggling,wizard,typing,thinking,shades" aria-label="点一下小人物，换一个动作"><img src="__CLAWD_READING__" alt=""></button>
+          <span class="clawd-tip" aria-hidden="true">点我换动作</span>
+        </div>
+        <div class="hero-cap">插画 01 · 视频的日落（原创线稿）</div>
+      </div>
+      <p class="lede rv">刷到一条「爆了」的视频，过两天再点开，还有人在讨论吗？播放量只增不减，看不出热度什么时候散去。B 站每条弹幕都带着发送时间，减掉发布时间，热度有了能按小时读的刻度。</p>
+      <p class="lede rv">我们跟了 3,624 条新发布视频整整七天，在 0、1、2、4、8、16、24、48、96、168 小时各量一次。<b>929 条完整曲线里，一半在 13 小时内走完一半；24 小时之后，七成以上的播放和弹幕已经发生。</b></p>
+      <div class="trio rv" data-draw>
+        <div><b><span class="cnt" data-to="13.0" data-dec="1">0.0</span><em>h</em></b><span>中位半衰期<br>929 条视频</span></div>
+        <div><b><span class="cnt" data-to="73.6" data-dec="1">0.0</span><em>%</em></b><span>24 小时累计播放<br>942 条视频</span></div>
+        <div><b><span class="cnt" data-to="19.7" data-dec="1">0.0</span><em>%</em></b><span>7 天仍是零播放<br>3,341 条视频</span></div>
+      </div>
+    </div>
+    <div class="dock" data-dock="dm">
+      <div class="dk">
+        <div class="dkh"><span class="hh">发一条弹幕，弹出下一节</span><i class="ar">→</i></div>
+        <form class="dmbar" autocomplete="off">
+          <span class="dm-tv" aria-hidden="true"><svg viewBox="0 0 28 24" width="25" height="21"><rect x="1.5" y="4.5" width="25" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.2 L11.4 4.4 M20 1.2 L16.6 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.7" fill="currentColor"/><circle cx="19" cy="13" r="1.7" fill="currentColor"/></svg></span>
+          <input class="dm-in" type="text" maxlength="30" value="一半热度，13 小时就走完" enterkeyhint="send" aria-label="弹幕内容">
+          <span class="dm-len"><b>0</b>/30</span>
+          <button class="dm-send" type="submit">发送</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 半衰期 ============ -->
+  <section class="page" data-no="01" data-title="半衰期" data-k="hl">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">01</span><h2>一半在 13 小时内走完</h2></div>
+      <p class="sub rv">929 条视频，每条算一个半衰期：累计播放走到自己 7 天总量一半的时刻。拖一拖横轴，看多少视频在某个小时之前走完一半。</p>
+      <div class="card chart-card rv" id="cHl" data-draw></div>
+      <div class="pull rv">
+        <div class="pull-top">
+          <div class="pull-k">13.0 小时</div>
+          <button class="clawd-btn flow" type="button" data-poses="reading,thinking" aria-label="点一下小人物，换一个动作"><img src="__CLAWD_READING__" alt=""></button>
+        </div>
+        <p>中位半衰期是播放走到一半的时刻：一半已经发生，另一半还没发生。</p>
+      </div>
+      <p class="note rv">929 条完整曲线（7 天播放 ≥100 且算出半衰期）。半衰期由 0、1、2、4、8、16、24、48、96、168 小时的定点曲线插值；73.1% 在 24 小时内，85.5% 在 48 小时内，97.1% 在 96 小时内，最长 127.0 小时。</p>
+    </div>
+    <div class="dock" data-dock="coin">
+      <div class="dk row">
+        <div class="dkh"><span class="hh">投个币，接着往下看</span></div>
+        <button class="pill-act coin" type="button" aria-label="投币">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="8.7" y="8.7" width="6.6" height="6.6" rx="1.1" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>
+          <span>投币</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 时间线 ============ -->
+  <section class="page" data-no="02" data-title="时间线" data-k="tl">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">02</span><h2>从第 0 小时，<br>到第 168 小时</h2></div>
+      <p class="sub rv">在 10 个固定时点各量一次，中位累计播放一路往上。点按或拖动曲线，看每个时点的数字。</p>
+      <div class="card chart-card rv" id="cTl" data-draw></div>
+      <div class="duo rv">
+        <figure><img src="__ILLU05__" alt="原创线稿：衰减的波形"><figcaption>插画 05 · 第 24 小时之后还有六天，只剩两成多的播放没走完。</figcaption></figure>
+        <figure><img src="__ILLU07__" alt="原创线稿：长尾"><figcaption>插画 07 · 到第 4 天累计已走 93.7%，最后 3 天只剩 6.3 个百分点。</figcaption></figure>
+      </div>
+      <p class="note rv">中位累计 = 各指标累计量 ÷ 自己 168 小时总量后取中位（播放 942 条、弹幕 51 条）；零播放与 ≥1,000 来自 3,341 条有 168 小时快照的视频。</p>
+    </div>
+    <div class="dock sun-dk" data-dock="sun">
+      <div class="dk">
+        <div class="sunwin" id="sunWin" role="slider" tabindex="0" aria-label="拖动太阳把时间拨到第 168 小时" aria-valuemin="0" aria-valuemax="168" aria-valuenow="0">
+          <svg viewBox="0 0 350 104" id="sunSvg" aria-hidden="true">
+            <defs><clipPath id="sunClip"><rect x="0" y="0" width="350" height="104" rx="16"/></clipPath></defs>
+            <g clip-path="url(#sunClip)">
+              <rect id="sunSky" width="350" height="104" fill="#1B2740"/>
+              <g id="sunStars"></g>
+              <path id="sunHills" d="M0 104 L0 84 C 56 68 118 80 178 84 C 238 88 296 74 350 70 L350 104 Z" fill="#22314A"/>
+              <g id="sunKnob" transform="translate(26,56)">
+                <circle r="13" fill="#FEEAA1" stroke="#1B2634" stroke-width="2.2"/>
+                <g id="sunRays" stroke="#FEEAA1" stroke-width="2.2" stroke-linecap="round"><line x1="17" y1="0" x2="21" y2="0"/><line x1="-17" y1="0" x2="-21" y2="0"/><line x1="0" y1="17" x2="0" y2="21"/><line x1="12" y1="-12" x2="15" y2="-15"/><line x1="-12" y1="-12" x2="-15" y2="-15"/><line x1="12" y1="12" x2="15" y2="15"/><line x1="-12" y1="12" x2="-15" y2="15"/></g>
+              </g>
+            </g>
+            <rect x="0.75" y="0.75" width="348.5" height="102.5" rx="16" fill="none" stroke="#E4E1DA" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="sun-row"><b id="sunClock">第 0 小时 · 12 月 6 日 01:00</b></div>
+        <div class="sun-hint"><span class="hh" id="sunHint">按住太阳往右拖</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 主角视频 ============ -->
+  <section class="page" data-no="03" data-title="主角视频" data-k="video">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">03</span><h2>锚在 13.0 小时线上的<br>一条视频</h2></div>
+      <p class="sub rv">生活区一条 103 秒的 vlog。播放和弹幕各自除以自己的 168 小时总量，放在同一条曲线上比。点按曲线看每个时点的数字。</p>
+      <div class="card case rv">
+        <div class="case-ov">CASE · 主角视频</div>
+        <h3>找了一个月工作，这下终于稳工了</h3>
+        <div class="case-meta">生活区（vlog）· 103 秒 · 12 月 6 日 01 时发布 · BV1DzCGzjEqz</div>
+        <div class="pstats" data-draw>
+          <div><b><span class="cnt" data-to="41813" data-dec="0">0</span></b><span>168 小时播放</span></div>
+          <div><b>40</b><span>弹幕</span></div>
+          <div><b>1,786</b><span>点赞</span></div>
+          <div><b>18.3 h</b><span>半衰期</span></div>
+        </div>
+        <div class="chart-card bare" id="cHero" data-draw></div>
+        <p class="case-p">它算跑出来的那一条：41,813 次播放排在有 168 小时快照的 3,341 条里第 13 位，半衰期 18.3 小时，比中位慢 5 小时。第 4 小时到第 8 小时，播放从 4,414 涨到 12,471；讨论来得更晚，弹幕从第 4 小时的 3 条，到第 24 小时变成 30 条。第 48 小时时，播放 73.4%、弹幕 92.5%；后面四天播放又涨了三成多，弹幕只多了 3 条。</p>
+      </div>
+      <div class="contrast rv" data-draw>
+        <div class="cbox"><div class="tag">VLOG · 主角</div><b class="big">0.96</b><span class="unit">条弹幕 / 千次播放</span><p>41,813 次播放，40 条弹幕。讨论跟着播放走，24 小时之后基本停住。</p></div>
+        <div class="cbox hot"><div class="tag">FAN CLIP · 对照</div><b class="big">39.0</b><span class="unit">条弹幕 / 千次播放</span><p>2,410 次播放，94 条弹幕。第 24 小时弹幕已走 91.5%，播放才 66.5%。</p></div>
+      </div>
+      <p class="note rv">对照视频 BV1o1C3zpE3k，娱乐区 1,726 秒剪辑，同一周发布。弹幕密度约是主角的 40 倍。</p>
+    </div>
+    <div class="dock" data-dock="follow">
+      <div class="dk">
+        <div class="dkh"><span class="hh">点「关注」，追下一条时间线</span></div>
+        <div class="uprow">
+          <span class="upav" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="8.4" r="4.3" fill="currentColor"/><path d="M3.4 21 C 4.3 15.6 8 13.4 12 13.4 C 16 13.4 19.7 15.6 20.6 21 Z" fill="currentColor"/></svg></span>
+          <div class="upinfo"><b>生活区 · UP 主</b><span>《找了一个月工作，这下终于稳工了》</span></div>
+          <button class="upbtn" type="button" aria-pressed="false">＋ 关注</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 24 小时 ============ -->
+  <section class="page" data-no="04" data-title="24 小时" data-k="h24">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">04</span><h2>24 小时，热度走完多少</h2></div>
+      <p class="sub rv">同一批视频（168 小时播放 ≥100 的 942 条），累计量先除自己的 168 小时总量，再取中位。点按一行看样本量。</p>
+      <div class="card rv" id="cH24" data-draw></div>
+      <div class="banner rv" data-draw>
+        <div class="banner-l"><div class="banner-k">24H</div><div class="banner-big"><span class="cnt" data-to="73.6" data-dec="1">0.0</span><em>%</em></div></div>
+        <div class="banner-r"><h4>第 24 小时，热度走完七成</h4><p>中位视频的累计播放走到 73.6%；剩下的 26.4 个百分点里，有 16.1 个百分点要到第 2 天之后才发生。</p>
+        <div class="chips"><span>弹幕<b>75.0%</b></span><span>点赞<b>64.3%</b></span><span>收藏<b>52.4%</b></span></div></div>
+      </div>
+      <p class="note rv">门槛：播放 ≥100（n=942）、弹幕 ≥10（n=51）、点赞 ≥10（n=433）、收藏 ≥10（n=242）。</p>
+    </div>
+    <div class="dock" data-dock="like">
+      <div class="dk row">
+        <div class="dkh"><span class="hh">给这条视频点个赞</span></div>
+        <button class="pill-act" type="button" aria-label="点赞，当前 1,786">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20.6 C 4.6 15.4, 2.4 10.6, 5.7 7.2 C 8.2 4.8, 10.9 6.3, 12 8.6 C 13.1 6.3, 15.8 4.8, 18.3 7.2 C 21.6 10.6, 19.4 15.4, 12 20.6 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+          <span>点赞</span><i class="pill-n">1,786</i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 弹幕先到顶 ============ -->
+  <section class="page" data-no="05" data-title="弹幕先到顶" data-k="pair">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">05</span><h2>同一批视频，弹幕先到顶</h2></div>
+      <p class="sub rv">同批 50 条（播放 ≥100 且弹幕 ≥10）的相对累计曲线放在一起比。点按曲线看时点；点上方图例，只看其中一条。</p>
+      <div class="card chart-card rv" id="cPair" data-draw></div>
+      <p class="note rv">弹幕在 16 小时之后超过播放，24 小时已经走完四分之三。24 小时时 50 条里 33 条弹幕占比高于播放，符号检验 p = 0.033。</p>
+    </div>
+    <div class="dock" data-dock="cmt">
+      <div class="dk">
+        <div class="dkh"><span class="hh">打开评论区，看看主角视频的弹幕</span><i class="ar">→</i></div>
+        <button class="cmtbar" id="cmtOpen" type="button">
+          <span class="cmtbar-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 5 H20 V16.4 H11.4 L6.6 20.6 V16.4 H4 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8.6" cy="10.7" r="1.25" fill="currentColor"/><circle cx="12" cy="10.7" r="1.25" fill="currentColor"/><circle cx="15.4" cy="10.7" r="1.25" fill="currentColor"/></svg></span>
+          <span class="cmtbar-tx"><b>评论区</b><span>弹幕摘录 · 主角视频 · 按发送时间</span></span>
+          <i class="cmtbar-go" aria-hidden="true">›</i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 分层 ============ -->
+  <section class="page" data-no="06" data-title="分层" data-k="tiers">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">06</span><h2>分层，一路往上</h2></div>
+      <p class="sub rv">同一批 3,341 条视频，在三个时点的累计播放分布。换一个时点看看。</p>
+      <div class="card rv" id="cTiers" data-draw></div>
+      <p class="note rv">第 1 小时 64.8% 还是 0 次；第 7 天降到 19.7%，≥1,000 次从 0.3% 长到 6.7%。</p>
+    </div>
+    <div class="dock" data-dock="fav">
+      <div class="dk row">
+        <div class="dkh"><span class="hh">把这一页收进收藏夹</span></div>
+        <button class="pill-act" type="button" aria-label="收藏这一页">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 2.8 L15.2 9.2 L22.2 10.2 L17.1 15.2 L18.3 22.2 L12 18.9 L5.7 22.2 L6.9 15.2 L1.8 10.2 L8.8 9.2 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+          <span>收藏</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 怎么用 ============ -->
+  <section class="page" data-no="07" data-title="怎么用" data-k="uses">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">07</span><h2>这张时间表能怎么用</h2></div>
+      <div class="uses rv">
+        <div class="use"><img src="__ICON_CLOCK__" alt=""><div><h4>做号的人</h4><p>黄金窗口在发布后 <b>24 小时</b>内。24 小时之后，这条视频只剩两成多的播放没走完；想补救，越早越好。</p></div></div>
+        <div class="use"><img src="__ICON_LIGHTBULB__" alt=""><div><h4>平台运营</h4><p>想给内容第二次曝光，最晚别晚过第 2 天。<b>48 小时</b>之后，累计播放已到 83.9%，再推的边际收益很低。</p></div></div>
+        <div class="use"><img src="__ICON_SYMMETRIC__" alt=""><div><h4>做研究的人</h4><p>弹幕自带发送时间，这套「定点量累计、除以总量、取中位」的方法可以搬到任何有发送时间的平台。</p></div></div>
+      </div>
+      <div class="closing rv" data-draw>
+        <div class="closing-top">
+          <div class="closing-k">七成热度<br>发生在头一天</div>
+          <button class="clawd-btn flow" type="button" data-poses="groove,shades" aria-label="点一下小人物，换一个动作"><img src="__CLAWD_GROOVE__" alt=""></button>
+        </div>
+        <p>剩下六天，只走完最后两成多。一条视频的大部分热度，24 小时内已经发生；想看清它最后留下多少，要等满 168 小时。</p>
+      </div>
+    </div>
+    <div class="dock" data-dock="slide">
+      <div class="dk">
+        <div class="dkh"><span class="hh">按住往左滑，翻到第二张图</span><i class="ar">←</i></div>
+        <div class="nexttab" id="nextTab" role="button" tabindex="0" aria-label="往左滑或点按，翻到第二张图">
+          <span class="nt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 12 H4.5 M10.5 5.5 L4 12 L10.5 18.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="nt-tx"><small>下一节 · 08</small><b>第二张图 · 热闹是谁的</b></span>
+          <span class="nt-chev" aria-hidden="true"><svg viewBox="0 0 16 24" width="14" height="20"><path d="M12 3 L4 12 L12 21 M8 5 L0 12 L8 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 0)"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 第二张图 · 热闹是谁的 + 样本与数据 ============ -->
+  <section class="page" data-no="08" data-title="热闹是谁的" data-k="part2">
+    <div class="pgi part2">
+      <div class="part2-head rv">
+        <div>
+          <div class="ov warm"><i></i>第二张图 · 热闹的背面</div>
+          <h1 class="part2-h1">热闹<br>是谁的</h1>
+        </div>
+        <button class="clawd-btn part2-clawd" type="button" data-poses="wizard,juggling" aria-label="点一下小人物，换一个动作"><img src="__CLAWD_WIZARD__" alt=""></button>
+      </div>
+      <div class="part2-dek rv">3,341 条完整 7 天样本<i>·</i>714 条头部视频<br>9,360 位跨视频常客</div>
+      <p class="lede rv">热度很少平均分。在 3,341 条有完整 7 天记录的视频里，<b>播放最高的 334 条拿走了 93.0% 的播放</b>，剩下九成视频分到的不到 7%。</p>
+      <p class="lede rv">播放多的视频，说话的人反而少。我们把 714 条头部视频的弹幕还原成「谁在哪些视频里发过言」：<b>9,360 位跨视频常客把其中 694 条连进同一张网</b>；同样口径下，长尾视频有 43.5% 没有任何一位跨视频常客。</p>
+      <div class="midhead rv">
+        <div class="chead"><span class="no">08</span><h2>四层样本，六类数据</h2></div>
+        <p class="sub">不同问题用不同层，口径分开写。六类数据合计 11,649,764 条记录，其中弹幕 10,966,973 条，占 94.1%。</p>
+      </div>
+      <div class="card rv" id="cSamples" data-draw></div>
+      <div class="card rv" id="cSources" data-draw></div>
+      <p class="note rv">A 实时队列 3,624 条 · B 长尾 31,139 条 · H 头部 1,724 条 · D 密集层 2,500 条。样本层级由数据用途决定，不按大小排序。</p>
+    </div>
+    <div class="dock" data-dock="dmsw">
+      <div class="dk row">
+        <div class="dkh"><span class="hh">打开弹幕，看看大家都说了什么</span></div>
+        <button class="dmsw" id="dmSw" type="button" role="switch" aria-checked="false" aria-label="弹幕开关"><i><b>弹</b></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 播放集中度 ============ -->
+  <section class="page" data-no="09" data-title="播放集中度" data-k="waffle">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">09</span><h2>九成播放，去了前 10%</h2></div>
+      <p class="sub rv">7 项互动指标取 log10(x+1) 后做 PCA，用第一主成分（KMO = 0.892）给 3,341 条视频算热度指数，再按分位分成四档。点按一行看细节。</p>
+      <div class="card rv" id="cWaffle" data-draw></div>
+      <p class="note rv">前 10% 的 334 条播放中位 1,102.5，拿走了 93.0% 的播放；后 50% 的 1,672 条播放中位 1 次，合计 0.1%。</p>
+    </div>
+    <div class="dock" data-dock="post">
+      <div class="dk">
+        <div class="dkh"><span class="hh">写条评论，发布后翻页</span><i class="ar">→</i></div>
+        <form class="cbar" autocomplete="off">
+          <span class="cbar-av" aria-hidden="true">你</span>
+          <input class="c-in" type="text" maxlength="40" value="原来九成播放都去了前 10%" enterkeyhint="send" aria-label="评论内容">
+          <button class="c-post" type="submit">发布</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 开口的人 ============ -->
+  <section class="page" data-no="10" data-title="开口的人" data-k="speak">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">10</span><h2>看的人越多，开口的人越少</h2></div>
+      <p class="sub rv">发言转化是每 1,000 次播放对应的发言人数。点按卡片看分布。</p>
+      <div class="speak rv" id="cSpeak" data-draw></div>
+      <p class="ins rv">头部 714 条视频的 7 天播放中位 73.6 万，发言转化中位只有 0.18；长尾 3,935 条视频的播放中位低得多，转化中位 0.81，是头部的 4.4 倍。同一条视频里，开过口的人平均发言：长尾 1.00 条，头部 1.10 条。</p>
+      <div class="subhead rv"><h3>长尾当天说完，头部拖得更久</h3><p>每条视频的弹幕先除自己的 168 小时总量，再看发布后第 1 至 7 天。点按某一天看数字。</p></div>
+      <div class="card chart-card rv" id="cDays" data-draw></div>
+      <p class="note rv">第 1 天，长尾 55.6%、头部 44.9% 的弹幕已经发完；到第 3 天，长尾只剩 8.9%，头部还有 11.0%。长尾 B 356 条、头部 H 534 条有钟点记录的弹幕。</p>
+    </div>
+    <div class="dock" data-dock="hold">
+      <div class="dk row">
+        <div class="dkh"><span class="hh" id="holdLb">按住 1 秒，给这份数据充个电</span></div>
+        <button class="hold-btn" id="holdBtn" type="button" aria-label="按住一秒充电，松开或满一秒后进入下一节">
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle class="hb-track" cx="32" cy="32" r="27"/><path class="hb-bolt" d="M35.6 13 L20.4 35 H30.2 L27 51 L44 27.6 H33.8 Z"/><circle class="hb-ring" cx="32" cy="32" r="27"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 常客网络 ============ -->
+  <section class="page" data-no="11" data-title="常客网络" data-k="net">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">11</span><h2>常客把头部视频连成一张网</h2></div>
+      <p class="sub rv">714 条 XML 完整的头部视频有 191,753 条弹幕、146,846 位发送者；其中 9,360 位至少在两条视频里说过话，留下 22,967 条「常客 × 视频」连线。切到长尾看看另一面，点一点图上的点。</p>
+      <div class="card rv netcard" id="cNet" data-draw>
+        <div class="seg net-seg" role="group" aria-label="切换网络">
+          <button type="button" data-net="hub" aria-pressed="true">头部 H · 714 条视频</button>
+          <button type="button" data-net="islands" aria-pressed="false">长尾 B · 3,940 条视频</button>
+        </div>
+        <div class="net-facts">
+          <div><b><span class="cnt" data-to="714" data-dec="0">0</span></b><span>条头部视频（XML 完整）</span></div>
+          <div><b><span class="cnt" data-to="9360" data-dec="0">0</span></b><span>位至少跨 2 条视频的常客</span></div>
+          <div><b><span class="cnt" data-to="22967" data-dec="0">0</span></b><span>条「常客 × 视频」连线</span></div>
+        </div>
+        <canvas id="netCv" width="680" height="680" role="img" aria-label="常客与头部视频的二部网络图"></canvas>
+        <div class="net-tip" id="netTip" aria-live="polite"></div>
+        <div class="net-stats" id="netStats"></div>
+      </div>
+      <p class="note rv">外圈每点是一条头部视频，大小按弹幕条数，深浅按跨视频常客贡献的弹幕占比；内圈每点是至少跨过两条视频的常客。橙点为 3 位跨过 100 条视频的常客（145 / 131 / 112 条），跨 10 条以上视频的只有 45 人，第 4 位只有 34 条。连线上的弹幕占头部弹幕的 15.9%。</p>
+    </div>
+    <div class="dock up-dk" data-dock="up">
+      <div class="dk">
+        <div class="upbar" id="upBar"><i></i></div>
+        <div class="uphint"><svg viewBox="0 0 20 22" width="17" height="19" aria-hidden="true"><path d="M10 20 V3 M3 9.5 L10 2.5 L17 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hh">按住往上推，进下一节</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 话题 ============ -->
+  <section class="page" data-no="12" data-title="话题" data-k="topics">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">12</span><h2>热度越高，<br>弹幕越偏「省流」</h2></div>
+      <p class="sub rv">714 条头部视频的弹幕经 jieba 分词、LDA 聚成 8 个主题；再按 7 天播放量的三分位分成低热（低于 43.0 万）、中热与高热（108.7 万及以上），各 238 条。点按一条主题线看变化。</p>
+      <div class="card chart-card rv" id="cTopics" data-draw></div>
+      <p class="note rv">左列为低热组 238 条视频的主题平均权重，右列为高热组 238 条。8 个主题权重在每条视频内加总为 100%。</p>
+    </div>
+    <div class="dock" data-dock="scrub">
+      <div class="dk">
+        <div class="dkh"><span class="hh">把进度条拖到最后一小时</span><i class="ar">→</i></div>
+        <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="拖动进度条到第 168 小时，进入下一节" aria-valuemin="0" aria-valuemax="168" aria-valuenow="0">
+          <span class="sc-track"><i class="sc-fill" id="scFill"></i><span class="sc-knob" id="scKnob"><svg viewBox="0 0 28 24" width="25" height="21" aria-hidden="true"><rect x="1.5" y="4.5" width="25" height="17" rx="4.5" fill="#F27144" stroke="#fff" stroke-width="1.6"/><path d="M8 1.2 L11.4 4.4 M20 1.2 L16.6 4.4" stroke="#F27144" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="13" r="1.7" fill="#fff"/><circle cx="19" cy="13" r="1.7" fill="#fff"/></svg></span></span>
+          <span class="sc-time"><b id="scCur">第 0 小时</b><span>／ 第 168 小时</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13 分区 ============ -->
+  <section class="page" data-no="13" data-title="分区" data-k="regions">
+    <div class="pgi ch">
+      <div class="chead rv"><span class="no">13</span><h2>分区差的是量级，<br>半衰期差不多</h2></div>
+      <p class="sub rv">同一批视频按分区看：播放中位差到百倍，半衰期却挤在一起。切换指标看看，点按一行看样本量。</p>
+      <div class="card chart-card rv" id="cReg" data-draw></div>
+      <p class="note rv">播放中位取 8 个分区（n ≥ 125，t03b_a_points）；半衰期取 A 队列 942 条里 8 个分区（n ≥ 41，t04_a_by_region）。两组分区的样本不同，名字只重合一部分。8 个分区的半衰期中位都在 10.0 至 16.4 小时之间，95% 置信区间全部盖住全体值 13.0 小时。</p>
+    </div>
+    <div class="dock" data-dock="dm">
+      <div class="dk">
+        <div class="dkh"><span class="hh">发一条弹幕，结算这一页</span><i class="ar">→</i></div>
+        <form class="dmbar" autocomplete="off">
+          <span class="dm-tv" aria-hidden="true"><svg viewBox="0 0 28 24" width="25" height="21"><rect x="1.5" y="4.5" width="25" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.2 L11.4 4.4 M20 1.2 L16.6 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1.7" fill="currentColor"/><circle cx="19" cy="13" r="1.7" fill="currentColor"/></svg></span>
+          <input class="dm-in" type="text" maxlength="30" value="三连了，等第二张图" enterkeyhint="send" aria-label="弹幕内容">
+          <span class="dm-len"><b>0</b>/30</span>
+          <button class="dm-send" type="submit">发送</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14 一眼看完 ============ -->
+  <section class="page" data-no="14" data-title="一眼看完" data-k="end">
+    <div class="pgi bandsec">
+      <div class="band rv" data-draw>
+        <div class="band-k"><span>一眼看完 · 第二张图的三个数</span><i class="pxled">TOP10%</i></div>
+        <div class="band-stat"><b><span class="cnt" data-to="93.0" data-dec="1">0.0</span><em>%</em></b><span>的播放被前 10% 的 334 条视频拿走；后 50% 的 1,672 条合计只占 0.1%。</span></div>
+        <div class="band-stat"><b><span class="cnt" data-to="4.4" data-dec="1">0.0</span><em>×</em></b><span>长尾视频的发言转化是头部的 4.4 倍：每千次播放 0.81 人对 0.18 人。</span></div>
+        <div class="band-stat"><b><span class="cnt" data-to="97.2" data-dec="1">0.0</span><em>%</em></b><span>的头部视频被同一批常客连成一张网（694 / 714）；长尾有 43.5% 完全孤立。</span></div>
+        <details class="band-method">
+          <summary>口径 · 数据来源</summary>
+          <p>A 实时队列 3,624 条（3,341 条有 168 小时快照）、B 长尾 31,139 条（30,361 对有效两时点）、H 头部 1,724 条（714 条 XML 完整）、D 密集层 2,500 条。播放集中度用 7 项互动指标 log10(x+1) 的 PCA 第一主成分分四档，评论占位值按 0 处理。发言转化只取 view_last &gt; 0 且有发送者的视频。网络只含跨至少 2 条视频的 9,360 位常客；LDA 为 714 篇视频文档、K = 8、random_state = 42。分区半衰期取 t04_a_by_region 的 8 个分区（n ≥ 41）。数据来自 B 站弹幕 XML、公开接口与投稿流，抓取时段 12 月 6 日至 16 日。</p>
+          <p class="band-credit">Data &amp; charts · Bilibili public APIs · 2026.12</p>
+        </details>
+      </div>
+      <div class="end rv">
+        <div class="sign"><span>xyc <b>design</b></span></div>
+        <button class="replay" id="replayBtn" type="button"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5.2 12 A 7.2 7.2 0 1 0 7.5 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.6 2.6 L5.6 7.3 L10.1 5.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>从头再看一遍</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="cmtSheet" aria-hidden="true">
+  <div class="sheet-mask" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="评论区：主角视频的弹幕摘录">
+    <div class="sheet-head">
+      <div><b>评论区 · 弹幕摘录</b><span>主角视频的 30 条真实弹幕，按发送时间排</span></div>
+      <button class="sheet-x" type="button" data-close aria-label="收起评论区"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 3 L17 17 M17 3 L3 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="sheet-list" id="cmtList"></div>
+    <div class="sheet-foot"><button class="sheet-go" id="cmtGo" type="button">看完了，去下一节<i>→</i></button></div>
+  </div>
+</div>
