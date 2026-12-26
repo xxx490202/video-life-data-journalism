@@ -238,8 +238,8 @@ def main():
     js = (SRC / "app.js").read_text(encoding="utf-8")
     data = build_data()
 
-    # ---- 字体子集（以源码文本为准）
-    hanzi = subset_hanzi(body + js)
+    # ---- 字体子集（源码文本 + 注入的数据文本，评论弹幕等动态文字也算在内）
+    hanzi = subset_hanzi(body + js + json.dumps(data, ensure_ascii=False))
     fcss = font_css(hanzi)
 
     # ---- 图片与 Clawd
