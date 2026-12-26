@@ -49,7 +49,7 @@ h5/
 ├── build_h5.py         # 把 src 与数据、字体子集、Clawd 合成 index.html
 ├── fonts/              # HanziPenSC 手写体子集（构建生成）
 └── poster/
-    ├── build_poster.py # 生成二维码海报（沿用 H5 首页 00 封面的白底样式：胶囊、手写标题、插画卡、Clawd）
+    ├── build_poster.py # 生成二维码海报（沿用 H5 首页 00 封面的白底样式：胶囊、手写标题 + 右侧工作的 Clawd、纯线稿插画卡）
     ├── poster.html     # 海报 HTML（1080×1440）
     └── qr-poster.png   # 海报成品（2160×2880）
 ```

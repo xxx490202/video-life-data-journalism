@@ -32,7 +32,7 @@ b64 = lambda p: base64.b64encode(pathlib.Path(p).read_bytes()).decode()  # noqa:
 qr = segno.make(URL, error="h")
 qr_svg = qr.svg_inline(dark="#1E2A38", light=None, border=0, omitsize=True, scale=1)
 qr_svg = qr_svg.replace('class="segno"', 'class="segno" shape-rendering="crispEdges"')
-CLAWD_URI = clawd_svg("typing", 180, anim=False, pad=0.7)[0]
+CLAWD_URI = clawd_svg("typing", 228, anim=False, pad=0.7)[0]
 ILLU_URI = "data:image/png;base64," + b64(ILLU01)
 
 # ---------- 字体子集 ----------
@@ -69,9 +69,9 @@ h1{position:absolute;left:52px;top:128px;font:400 144px/1.07 'HanziPenSC',serif;
 /* 插画卡：奶油底 + 线稿 + Clawd reading */
 .hero{position:absolute;left:56px;top:530px;width:968px;height:462px;background:var(--cream);border:1.5px solid var(--cream-b);border-radius:60px;overflow:hidden}
 .hero-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
-.hero-clawd{position:absolute;right:40px;top:26px;display:flex;flex-direction:column;align-items:center}
+.hero-clawd{position:absolute;right:54px;top:196px;display:flex;flex-direction:column;align-items:center}
 .clawd-btn{padding:4px}
-.clawd-btn img{display:block;height:180px;width:auto}
+.clawd-btn img{display:block;height:228px;width:auto}
 
 /* 扫码区：H5 卡片式圆角 */
 .qrbox{position:absolute;left:56px;top:1024px;width:270px;height:270px;border-radius:44px;background:#FFFFFF;border:2px solid var(--cream-b);padding:22px}
@@ -93,13 +93,11 @@ h1{position:absolute;left:52px;top:128px;font:400 144px/1.07 'HanziPenSC',serif;
 <div class="poster">
   <div class="ov"><i></i>DATA STORY · 一个视频的寿命</div>
   <h1>一条视频<br>能热闹多久</h1>
+  <div class="hero-clawd"><span class="clawd-btn"><img src="__CLAWD__" alt=""></span></div>
   <div class="dek">3,624 条新视频<i>·</i>168 小时<i>·</i>1,097 万条弹幕</div>
 
   <div class="hero">
     <img class="hero-img" src="__ILLU__" alt="">
-    <div class="hero-clawd">
-      <span class="clawd-btn"><img src="__CLAWD__" alt=""></span>
-    </div>
   </div>
 
   <div class="qrbox"><div class="qr">__QR__</div></div>
