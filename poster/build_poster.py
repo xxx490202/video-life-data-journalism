@@ -32,11 +32,11 @@ b64 = lambda p: base64.b64encode(pathlib.Path(p).read_bytes()).decode()  # noqa:
 qr = segno.make(URL, error="h")
 qr_svg = qr.svg_inline(dark="#1E2A38", light=None, border=0, omitsize=True, scale=1)
 qr_svg = qr_svg.replace('class="segno"', 'class="segno" shape-rendering="crispEdges"')
-CLAWD_URI = clawd_svg("reading", 200, anim=False, pad=0.7)[0]
+CLAWD_URI = clawd_svg("typing", 180, anim=False, pad=0.7)[0]
 ILLU_URI = "data:image/png;base64," + b64(ILLU01)
 
 # ---------- 字体子集 ----------
-HANZI_TEXT = "一条视频能热闹多久 条新视频 小时 万条弹幕 扫码看 页交互长图 点我换动作 0123456789,.·"
+HANZI_TEXT = "一条视频能热闹多久 条新视频 小时 万条弹幕 扫码看 页交互长图 0123456789,.·"
 chars = "".join(sorted(set(HANZI_TEXT)))
 hanzi_path = HERE / "HanziPenSC-poster.woff2"
 with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
@@ -69,12 +69,9 @@ h1{position:absolute;left:52px;top:128px;font:400 144px/1.07 'HanziPenSC',serif;
 /* 插画卡：奶油底 + 线稿 + Clawd reading */
 .hero{position:absolute;left:56px;top:530px;width:968px;height:462px;background:var(--cream);border:1.5px solid var(--cream-b);border-radius:60px;overflow:hidden}
 .hero-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
-.hero-clawd{position:absolute;right:40px;bottom:56px;display:flex;flex-direction:column;align-items:center}
+.hero-clawd{position:absolute;right:40px;top:26px;display:flex;flex-direction:column;align-items:center}
 .clawd-btn{padding:4px}
-.clawd-btn img{display:block;height:200px;width:auto}
-.clawd-tip{font:600 42px 'Caveat','HanziPenSC',cursive;color:var(--red);transform:rotate(-4deg);margin-top:-10px;margin-right:20px;white-space:nowrap}
-.hero-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 21px 'Helvetica Neue','PingFang SC',sans-serif;color:var(--faint);letter-spacing:.05em}
-.hero-cap span{display:inline-block;padding:5px 22px 6px;border-radius:999px;background:var(--cream)}
+.clawd-btn img{display:block;height:180px;width:auto}
 
 /* 扫码区：H5 卡片式圆角 */
 .qrbox{position:absolute;left:56px;top:1024px;width:270px;height:270px;border-radius:44px;background:#FFFFFF;border:2px solid var(--cream-b);padding:22px}
@@ -102,9 +99,7 @@ h1{position:absolute;left:52px;top:128px;font:400 144px/1.07 'HanziPenSC',serif;
     <img class="hero-img" src="__ILLU__" alt="">
     <div class="hero-clawd">
       <span class="clawd-btn"><img src="__CLAWD__" alt=""></span>
-      <span class="clawd-tip">点我换动作</span>
     </div>
-    <div class="hero-cap"><span>插画 01 · 视频的日落（原创线稿）</span></div>
   </div>
 
   <div class="qrbox"><div class="qr">__QR__</div></div>
@@ -137,7 +132,7 @@ with sync_playwright() as p:
     info = pg.evaluate("""() => {
       const out = {};
       const q = (sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
-      for (const s of ['h1', '.dek', '.ov', '.hero', '.clawd-btn img', '.clawd-tip', '.hero-cap', '.qrbox', '.sc h2', '.sc .p', '.sc .url', '.sign span']) out[s] = q(s);
+      for (const s of ['h1', '.dek', '.ov', '.hero', '.clawd-btn img', '.qrbox', '.sc h2', '.sc .p', '.sc .url', '.sign span']) out[s] = q(s);
       const tw = (sel) => { const e = document.querySelector(sel); const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; };
       out.textW = { dek: tw('.dek'), h2: tw('.sc h2'), p: tw('.sc .p'), url: tw('.sc .url'), sign: tw('.sign span') };
       return out;
